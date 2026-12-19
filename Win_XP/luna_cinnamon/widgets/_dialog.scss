@@ -24,60 +24,28 @@
         //min-height: 200px;
         //min-width: 315px;
 
+        // The images are in the assets/buttons folder of each theme
         & .dialog-button {
 
             color: black;
-            padding: 3px 6px 3px 6px;
-            border: 1px solid #003c74;
-            border-radius: 3px;
-            background-color: #f6f6f2;
-            box-shadow: inset -3px -3px 2px #d6d0c5;
-
-            /*background-gradient-start: #f9fdff;
-            background-gradient-end: #a6b8cf;
-            background-gradient-direction: vertical;*/
-    
-            &:default {
-                //border-image: url("assets/dialog-button-default.png") 4;
-            }
-        
-            &:destructive-action {
-                /*color: white;
-                border: 1px solid white;
-                border-radius: 3px;
-                background-color: red;*/
-                //box-shadow: inset -3px -3px 2px #d6d0c5;
-            }
-    
+            padding: 4px 7px;
+            border-image: url('assets/buttons/button.png') 5;
 
             &:focus {
-                box-shadow: inset 0px 0px 2px 2px #8eafe6;
-                //border-image: url("assets/dialog-button-focus.png") 4;
+                border-image: url('assets/buttons/button-focused.png') 5;
             }
-        
+
             &:hover {
-                box-shadow: inset 0px 0px 2px 2px #e59700;
-                //border-image: url("assets/dialog-button-hover.png") 4;
+                border-image: url('assets/buttons/button-hover.png') 5;
             }
-        
-            &:active {
-                background-color: #e3e2da;
-                box-shadow: inset 2px 2px 2px #d0cbbf;
-                //border-image: url("assets/dialog-button-pressed.png") 4;
+
+            &:active, &:checked {
+                border-image: url('assets/buttons/button-focused-pressed.png') 5;
             }
-        
-            &:checked {
-                background-color: #e3e2da;
-                box-shadow: inset 2px 2px 2px #d0cbbf;
-                //border-image: url("assets/dialog-button-pressed.png") 4;
-            }
-        
+
             &:insensitive {
-                border: 1px solid #c9c7ba;
-                background-color: #f5f4ea;
-                box-shadow: none;
+                border-image: url('assets/buttons/button-insensitive.png') 5;
                 color: grey;
-                //border-image: url("assets/dialog-button-disabled.png") 4;
             }
         }
     }

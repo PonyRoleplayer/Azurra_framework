@@ -11,4 +11,7 @@
   frame.flat > border, frame > border.flat, .frame.flat {
    border-style: none;
   }
+
+  // Group box title. A label that is the content of the frame is the last child.
+  frame > label:not(:last-child):not(:disabled) { color: $frame_title_color; }
 }

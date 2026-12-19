@@ -1,0 +1,14 @@
+// Small toolbar below a list, with the add and remove buttons
+@mixin inline_toolbar() {
+  .inline-toolbar {
+    padding: 3px 2px;
+    border-width: 0;
+    background-color: transparent;
+
+    &:backdrop { background-color: transparent; }
+
+    toolbutton > button, button { @include normal_buttons($toolbar_bg_color, $toolbar_fg_color, $borders); }
+
+    box:not(.linked) > button { margin: 0 2px; }
+  }
+}

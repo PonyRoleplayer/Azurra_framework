@@ -1,0 +1,13 @@
+// Solid, unlike Azurra's 0.999 opacity: that makes GTK treat the window as see-through,
+// so the system also has to draw whatever is behind it
+@mixin background() {
+  .background {
+    color: $fg_color;
+    background-color: $bg_color;
+
+    &:backdrop {
+      color: $unfocused_fg_color;
+      background-color: $unfocused_bg_color;
+    }
+  }
+}

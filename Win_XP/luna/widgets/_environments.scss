@@ -31,23 +31,23 @@
 
 @mixin tasklist_button() {
   color: $taskbar_fg_color;
-  background-image: url('../cinnamon/normal.png');
+  background-image: url('assets/taskbar/normal.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
 
-  &:hover { background-image: url('../cinnamon/hover.png'); }
+  &:hover { background-image: url('assets/taskbar/hover.png'); }
 
   &:active, &:checked {
-    background-image: url('../cinnamon/active.png');
+    background-image: url('assets/taskbar/active.png');
     
-    &:hover { background-image: url('../cinnamon/active-hover.png'); }
+    &:hover { background-image: url('assets/taskbar/active-hover.png'); }
   }
 }
 
 @mixin panel_button() {
   color: $taskbar_fg_color;
   background-color: transparent;
-  background-image: url('../cinnamon/panel.png');
+  background-image: url('assets/taskbar/panel.png');
   background-size: 1px 100%;
   box-shadow: none;
   border: none;
@@ -56,12 +56,12 @@
 
   &:hover {
     background-color: transparent;
-    background-image: url('../cinnamon/hover.png');
+    background-image: url('assets/taskbar/hover.png');
   }
 
   &:active, &:checked {
     background-color: transparent;
-    background-image: url('../cinnamon/active.png');
+    background-image: url('assets/taskbar/active.png');
   }
 }
 
@@ -118,7 +118,7 @@
 @mixin xfce() {
   .xfce4-panel.panel {
     background-color: $taskbar_bg_color;
-    background-image: url('../cinnamon/panel.png');
+    background-image: url('assets/taskbar/panel.png');
     background-size: 1px 100%;
 
     button.flat, button.sidebar-button { @include panel_button(); }
@@ -146,15 +146,15 @@
     font-style: italic;
     font-size: 130%;
     text-shadow: 2px 2px $whisker_button_shadow;
-    background-image: url('../cinnamon/menu-box.png');
+    background-image: url('assets/taskbar/menu-box.png');
     background-size: 100% 100%;
     padding-right: 100px;
     
     &:hover {
-      background-image: url('../cinnamon/menu-hover.png');
+      background-image: url('assets/taskbar/menu-hover.png');
     }
     &:active, &:checked {
-      background-image: url('../cinnamon/menu-active.png');
+      background-image: url('assets/taskbar/menu-active.png');
     }
   }
   
@@ -178,12 +178,12 @@
     > frame > stack > box > box:first-child {
       margin: -2px;
       margin-bottom: -6px;
-      background-image: url('../cinnamon/menu-top.png');
+      background-image: url('assets/taskbar/menu-top.png');
       background-size: 100% 100%;
     }
     
     > frame > stack > box > box:last-child {
-      background-image: url('../cinnamon/menu-bottom.png');
+      background-image: url('assets/taskbar/menu-bottom.png');
       margin: -2px;
       padding: 2px;
     }
@@ -202,14 +202,14 @@
   .mate-panel-menu-bar menubar > menuitem {
     color: $taskbar_fg_color;
     background-color: $taskbar_bg_color;
-    background-image: url('../cinnamon/panel.png');
+    background-image: url('assets/taskbar/panel.png');
     background-size: 1px 100%;
   }
 
   .mate-panel-menu-bar {
     color: $taskbar_fg_color;
     background-color: $taskbar_bg_color;
-    background-image: url('../cinnamon/panel.png');
+    background-image: url('assets/taskbar/panel.png');
     background-size: 1px 100%;
     border: none;
 

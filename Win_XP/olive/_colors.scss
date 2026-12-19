@@ -3,9 +3,9 @@ $bg_color : #ECE9D8;
 $fg_color : #000000;
 $base_color : #FFFFFF;
 $text_color : #000000;
-$selected_bg_color : #94B06F;
+$selected_bg_color : #667E45;
 $selected_fg_color : #FFFFFF;
-$selected_base_color : #94B06F;
+$selected_base_color : #667E45;
 $selected_text_color : #FFFFFF;
 $disabled_bg_color : gtkmix($fg_color, $bg_color, 0.95);
 $disabled_fg_color : gtkmix($fg_color, $bg_color, 0.5);
@@ -17,7 +17,7 @@ $unfocused_bg_color : $bg_color;
 $unfocused_fg_color : $fg_color;
 $unfocused_base_color : $base_color;
 $unfocused_text_color : $text_color;
-$unfocused_selected_bg_color : $selected_bg_color;
+$unfocused_selected_bg_color : #94B06F; // lighter than $selected_bg_color, its text is dark
 $unfocused_selected_fg_color : $unfocused_fg_color;
 $unfocused_selected_base_color : $selected_base_color;
 $unfocused_selected_text_color : $selected_text_color;
@@ -51,12 +51,12 @@ $unfocused_borders : gtkshade($unfocused_bg_color, 0.9);
 // Notification header backgrounds
 $info_fg_color : #FFFFFF;
 $info_bg_color : #0055FF;
-$warning_fg_color : #FFFFFF;
+$warning_fg_color : #000000;
 $warning_bg_color : #FF8300;
 $question_fg_color : #FFFFFF;
 $question_bg_color : #2C2C2C;
 $error_fg_color : #FFFFFF;
-$error_bg_color : #FF0000;
+$error_bg_color : #CC0000;
 
 // Special foreground colors
 $link_color : #1D72E9;
@@ -84,7 +84,7 @@ $headerbar_bg_color : $bg_color;
 $headerbar_fg_color : $fg_color;
 $terminal_bg_color : #000000;
 $terminal_fg_color : #FFFFFF;
-$entry_fg_color: #7f9db9;
+$entry_fg_color: #a4b97f; // Border of text boxes, number boxes and comboboxes
 
 // Whisker menu colors
 $whisker_bg_color : #ffffff;
@@ -120,3 +120,89 @@ $titlebar_title_color_backdrop: white;
 //menu bar borders
 $bar_top_border: white;
 $bar_bottom_border: #d8d2bd;
+
+// List headers
+$header_column_bg_color : #ebeadb;
+$header_separator_color : #aca899;
+$header_shadow_color : #cbc7b8;
+$header_hover_bg_color : #faf8f3;
+$header_active_bg_color : #dedfd8;
+$header_active_shadow_color : #c1c2b8;
+$header_hover_accent_color : #f9a900;
+
+// Text boxes and group boxes
+$entry_disabled_bg_color : $base_color;
+$frame_title_color : #99540A;
+
+// Buttons (measured on the real Windows XP themes)
+$button_border_color : #376206;
+$button_focus_border_color : #376206;
+$button_edge_dark : transparent;
+$button_edge_light : rgba(255, 255, 255, 0.6);
+$button_edge_right : rgba(255, 255, 255, 0.25);
+$button_dots_color : #000000;
+$button_disabled_bg_color : #f6f2e9;
+$button_disabled_border_color : #cac4b8;
+// From top to bottom
+$button_gradient : #fffff6 3%, #fefff2 16%, #fcfbec 28%, #faf9e9 34%, #fbf9e7 47%, #f7f4e3 78%, #f6f3e0 97%;
+$button_pressed_gradient : #eee6d2 3%, #eee9d5 9%, #eee5d0 21%, #eae2ca 79%, #ece4ce 85%, #f8f4e4 97%;
+// First two pixels, left and right side
+$button_pressed_top : #dfcdb4 #e7d9c3;
+$button_pressed_sides : #e3d4be #eee5cf;
+// Shading of the last 3 pixels, from top to bottom
+$button_shade : #f3eedb #ece1c9 #e3d1b8;
+// Last and second to last pixel of the right side
+$button_sides : #f0e7d2 #f5f0db;
+// Rings: top 1, top 2, side 1, side 2, bottom 2, bottom 1 (1 is next to the border)
+$button_focus_ring : #c2d18f #b1cb80 #9dc464 #9fc664 #90c154 #a8a766;
+$button_hover_ring : #fcc595 #edbe96 #e8aa76 #e7aa75 #e3914f #cf7225;
+
+// Comboboxes (measured on the real Windows XP themes)
+$combobox_border_color : $entry_fg_color;
+$combobox_hover_border_color : $entry_fg_color;
+$combobox_arrow_color : #ffffff;
+$combobox_arrow_hover_color : #ffffff;
+// Small button around the arrow
+$combobox_arrow_margin : 1px;
+$combobox_arrow_border_color : #8e997d;
+$combobox_arrow_hover_border_color : #9dab77;
+$combobox_arrow_sides : #abbb99;
+$combobox_arrow_hover_sides : #dae8b9;
+$combobox_arrow_hover_ring : false; // true: use $button_hover_ring
+$combobox_arrow_gradient : #cbd7ba 3%, #b6c4a1 10%, #a2b38d 17%, #a2b38d 23%, #a5b78e 30%, #a4b48a 37%, #9fb086 43%, #a0b086 70%, #9bad7c 77%, #9bad7c 83%, #95a775 90%, #95a775 97%;
+$combobox_arrow_hover_gradient : #dae8b9 3%, #c9d5aa 10%, #c8d5aa 23%, #cbd9a9 30%, #c7d4a4 43%, #c7d4a4 50%, #c6d39b 57%, #c6d39b 90%, #c3d096 97%;
+
+// Tabs (measured on the real Windows XP themes)
+$tab_gradient : #fffff6 3%, #fffff2 15%, #faf9e9 32%, #f8f5e5 53%, #f6f3e3 68%, #f5f2e1 85%, #f5f2e0 91%, #f2ecdb 97%;
+// Stripe on the active and hovered tabs, and the darker line above it
+$tab_stripe_color : #e39658;
+$tab_stripe_border_color : #cf7225;
+
+// Toolbar buttons (measured on the real Windows XP themes)
+$toolbar_button_border_color : #cecec3;
+$toolbar_button_gradient : #fefefd 3%, #f9f9f5 12%, #f6f6f1 25%, #f4f4ee 50%, #f1f1ea 90%;
+// Shading of the last 3 pixels, from top to bottom
+$toolbar_button_shade : #eeede5 #e4e1d6 #d7d2c6;
+$toolbar_button_pressed_border_color : #9d9d92;
+$toolbar_button_pressed_gradient : #e7e6e0 8%, #e4e3dc 30%, #e2e1d9 55%, #e0dfd7 90%;
+// First and last pixel inside of a pressed button
+$toolbar_button_pressed_edges : #dcdad1 #ebeae5;
+// Buttons that stay pressed
+$toolbar_button_checked_border_color : #7a98af;
+$toolbar_button_checked_bg_color : $base_color;
+
+// Link buttons, like the tasks in the sidebar of Windows XP
+$link_button_color : #215dc6;
+$link_button_hover_color : gtkmix($link_button_color, #FFFFFF, 0.25);
+
+// Delete buttons
+$destructive_gradient : gtkmix($error_color, #FFFFFF, 0.35) 3%, gtkmix($error_color, #FFFFFF, 0.1) 45%, $error_color 55%, gtkshade($error_color, 0.85) 97%;
+$destructive_border_color : gtkshade($error_color, 0.6);
+
+// Level bars, with the same green as the progress bars
+$levelbar_gradient : #adefad, #29d329 60%, #adefad;
+$levelbar_low_gradient : #ffe0a0, $warning_color 60%, #ffe0a0;
+
+// Rows of the lists, under the mouse and pressed
+$row_hover_bg_color : gtkmix($selected_bg_color, $base_color, 0.85);
+$row_active_bg_color : gtkmix($selected_bg_color, $base_color, 0.72);

@@ -1,5 +1,6 @@
 @mixin entry() {
   entry {
+    min-height: 20px; // The same height as the comboboxes and the number fields
     padding: 4px;
     border-width: 1px;
     border-style: solid;
@@ -19,7 +20,8 @@
 
     &:disabled {
       color: $disabled_text_color;
-      border-color: gtkmix($disabled_bg_color, gtkshade($bg_color, 0.75), 0.25);
+      background-color: $entry_disabled_bg_color;
+      border-color: $button_disabled_border_color;
 
       &:backdrop {
       }

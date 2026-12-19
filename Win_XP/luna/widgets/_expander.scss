@@ -1,0 +1,13 @@
+// The small boxes with + and - of Windows XP
+@mixin expander() {
+  expander arrow {
+    min-width: 16px;
+    min-height: 16px;
+    -gtk-icon-source: none;
+    background-image: url("assets/expander-plus.png");
+    background-repeat: no-repeat;
+    background-position: center;
+
+    &:checked { background-image: url("assets/expander-minus.png"); }
+  }
+}

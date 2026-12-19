@@ -14,7 +14,7 @@
     spacing-columns: 10px;
     margin-from-right-edge-of-screen: 19px;
     margin-from-top-edge-of-screen: 30px;
-    width: 27em;
+    width: 34em;
     color: black;
   }
   #notification.multi-line-notification {
@@ -45,22 +45,18 @@
     spacing: 5px;
   }
   #notification-actions {
-    spacing: 10px;
+    spacing: 6px;
   }
+  // Buttons share one row, so wide side padding leaves no room for the labels
   .notification-button {
-    border-radius: 18px;
-    font-size: 11pt;
-    padding: 4px 42px 5px;
-  }
-  .notification-button:focus {
-    padding: 3px 41px 4px;
+    border-radius: 0px;
+    font-size: 8.5pt;
+    min-width: 50px;
+    padding: 5px 10px;
   }
   .notification-icon-button {
     border-radius: 5px;
     padding: 5px;
-  }
-  .notification-icon-button:focus {
-    padding: 4px;
   }
   .notification-icon-button > StIcon {
     icon-size: 36px;
@@ -73,9 +69,6 @@
     padding: 2px 10px;
     border-radius: 18px;
     font-size: 10.5pt;
-  }
-  .hotplug-notification-item:focus {
-    padding: 1px 71px 1px 11px;
   }
   .hotplug-notification-item-icon {
     icon-size: 24px;

@@ -1,0 +1,16 @@
+@mixin linked_styles() {
+  stackswitcher button.text-button { min-width: 80px; }
+
+  // The page buttons at the top of some windows look like tabs
+  stackswitcher > button.text-button:not(.circular) {
+    background-image: linear-gradient(to bottom, $tab_gradient);
+
+    &:hover { box-shadow: inset 0 2px $tab_stripe_color, get_button_edge(); }
+
+    &:checked, &:checked:hover:not(:active):not(.flat) {
+      background-color: $base_color;
+      background-image: none;
+      box-shadow: inset 0 3px $tab_stripe_color, inset 0 1px $tab_stripe_border_color, get_button_edge();
+    }
+  }
+}

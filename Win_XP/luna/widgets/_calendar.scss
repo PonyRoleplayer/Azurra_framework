@@ -1,0 +1,34 @@
+// Like the calendars of Windows XP, with the month on a coloured bar
+@mixin calendar() {
+  calendar {
+    padding: 2px;
+    border: 1px solid $entry_fg_color;
+    border-radius: 0;
+    color: $text_color;
+    background-color: $base_color;
+
+    &.header {
+      border: none;
+      color: $selected_fg_color;
+      background-color: $selected_bg_color;
+    }
+
+    &.button {
+      color: $selected_fg_color;
+      background-color: transparent;
+
+      &:hover { background-color: gtkalpha($selected_fg_color, 0.25); }
+    }
+
+    &:selected {
+      border-radius: 0;
+      color: $selected_fg_color;
+      background-color: $selected_bg_color;
+    }
+
+    &:indeterminate { color: gtkalpha(currentColor, 0.55); }
+
+    // Names of the days
+    &.highlight { color: $selected_bg_color; }
+  }
+}

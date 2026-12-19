@@ -22,6 +22,54 @@
       @include flat_buttons($toolbar_bg_color, $toolbar_fg_color, $borders);
     }
 
+    // The folder buttons in Nemo always have an edge, so they look like one bar
+    .path-bar button {
+      border-color: $toolbar_button_border_color;
+      background-color: transparent;
+      background-image: linear-gradient(to bottom, $toolbar_button_gradient);
+      box-shadow: none;
+
+      @include toolbar_button_states();
+
+      // Each button has its left edge. Nemo paints them from right to left, so the selected
+      // one can draw its right edge over the next button.
+      &:nth-child(n):nth-child(n) { border-left-width: 1px; }
+
+      // The arrow at the end is painted last: it leaves a gap so it doesn't cover
+      // the right edge of the last folder
+      &:last-child:nth-child(n) {
+        margin-left: 1px;
+        border-left-width: 0;
+
+        // It can only be clicked when the last folders are hidden, so nobody draws the line in
+        // the gap. Being translucent, it doesn't change the edge of a selected folder.
+        &:not(:disabled) {
+          $line: -1px 0 gtkalpha($toolbar_button_checked_border_color, 0.35);
+          box-shadow: $line;
+          &:hover { box-shadow: get_toolbar_button_shadow(), $line; }
+          &:active { box-shadow: get_toolbar_button_pressed_shadow(), -1px 0 $toolbar_button_pressed_border_color; }
+        }
+      }
+      &:nth-last-child(2) {
+        box-shadow: 1px 0 $toolbar_button_border_color;
+        &:hover { box-shadow: get_toolbar_button_shadow(), 1px 0 $toolbar_button_border_color; }
+      }
+
+      &:not(:last-child) {
+        border-right-width: 0;
+
+        &:checked { box-shadow: 1px 0 $toolbar_button_checked_border_color; }
+        &:checked:hover { box-shadow: inset 0 -2px nth($toolbar_button_shade, 1), inset 0 -1px nth($toolbar_button_shade, 2), 1px 0 $toolbar_button_checked_border_color; }
+        &:active, &:active:hover { box-shadow: get_toolbar_button_pressed_shadow(), 1px 0 $toolbar_button_pressed_border_color; }
+      }
+
+      &:disabled {
+        border-color: $toolbar_button_border_color;
+        background-image: none;
+        box-shadow: none;
+      }
+    }
+
     // menubar toolbars 
     menubar {
       -GtkToolbar-button-relief: normal;

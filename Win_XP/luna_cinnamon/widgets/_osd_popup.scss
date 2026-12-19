@@ -4,7 +4,7 @@
  * ===================================================================*/
 .info-osd {
     font-size: 1em;
-    border-image: url("background-assets/bg-1.png") 6;
+    border-image: url("assets/popupmenu.png") 4;
     padding: 12px;
     color: rgb(70, 70, 70);
     text-align: center;
@@ -55,7 +55,7 @@
   }
 
 .osd-window {
-    border-image: url("background-assets/bg-1.png") 6;
+    border-image: url("assets/popupmenu.png") 4;
     color: rgb(70, 70, 70);
     padding: 20px;
     spacing: 1em;
@@ -70,5 +70,57 @@
 .osd-window .level-bar {
     border-radius: 0.3em;
     background-color: rgb(172, 205, 138);
+}
+
+/* Volume, brightness and workspace popups (these replaced .osd-window and
+ * .workspace-osd in newer Cinnamon versions) */
+.media-keys-osd,
+.workspace-switch-osd {
+    margin-bottom: 1em;
+    color: $popup_menu_item_fg;
+    font-weight: bold;
+    text-align: center;
+    background-color: $popup_menu_content_bg;
+    border: 2px solid $popup_menu_content_border;
+    border-radius: 6px;
+    box-shadow: 0px 2px 6px 2px $popup_shadow;
+}
+
+.media-keys-osd {
+    padding: 12px 20px;
+    spacing: 12px;
+
+    > * { spacing: 8px; }
+
+    StIcon { icon-size: 32px; }
+
+    .level {
+        min-width: 180px;
+        -barlevel-height: 8px;
+        -barlevel-background-color: $osd_level_bg;
+        -barlevel-active-background-color: $popup_slider_menu_item_color;
+        -barlevel-amplify-color: $osd_level_amplify_bg;
+        -barlevel-amplify-separator-width: 3px;
+    }
+}
+
+.workspace-switch-osd {
+    min-width: 140px;
+    padding: 12px 30px 0px 30px;
+}
+
+.workspace-switch-osd-indicator-box { spacing: 12px; }
+
+.workspace-switch-osd-indicator {
+    padding: 3px;
+    margin: 13px;
+    border-radius: 32px;
+    background-color: $osd_workspace_indicator_bg;
+
+    &:active {
+        padding: 5px;
+        margin: 11px;
+        background-color: $popup_menu_item_hover_bg;
+    }
 }
 }

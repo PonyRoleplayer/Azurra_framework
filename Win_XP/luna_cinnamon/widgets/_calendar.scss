@@ -55,7 +55,8 @@
     background-color: white;*/
 
     & StBoxLayout {
-        background-color: #9ebef5;
+        background-color: $calendar_accent;
+        color: $calendar_header_fg;
     }
 }
 
@@ -97,6 +98,7 @@
 }
 
 .calendar-events-no-events-label {
+    color: $calendar_event_time_past_fg;
     //font-weight: bold;
     //text-align: center;
     //color: black;
@@ -305,8 +307,13 @@
     padding-top: 1em;
     text-align: center;
     align-content: center;
-    font-weight: bold; 
+    font-weight: bold;
+    color: $calendar_accent;
 
+    &:hover {
+        color: $calendar_accent;
+        background-color: transparent;
+    }
 }
 
 .calendar-week-number {

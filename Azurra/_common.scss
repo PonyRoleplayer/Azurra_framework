@@ -26,6 +26,8 @@
 
 @include background();
 
+
+
 // Image effects 
 * {
   &:disabled {
@@ -133,7 +135,7 @@ assistant {
 }
 
 button:link, button:visited {
-  @extend *:link;
+  @extend %link;
 
   border-color: transparent;
   background-color: transparent;

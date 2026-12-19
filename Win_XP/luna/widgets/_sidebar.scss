@@ -52,8 +52,14 @@
 }
 
 @mixin sidebar() {
+  // Not for Nemo: on Wayland its window is also .csd, and the status bar is
+  // transparent, so it would take the color of the sidebar.
+  filechooser, .nautilus-window {
+    &.csd.background { background-color: $sidebar_bg_color; }
+  }
+
   filechooser, .nautilus-window, .nemo-window {
-    &.csd.background, placessidebar list {
+    placessidebar list {
       background-color: $sidebar_bg_color;
     }
     

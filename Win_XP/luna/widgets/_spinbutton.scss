@@ -1,38 +1,88 @@
+// Number fields with two small arrows, like in Windows XP.
+// They use the colours of the arrow in the comboboxes.
+// The arrow, the inside of the button and its edge
+@mixin spinbutton_arrow($name, $edge, $gradient) {
+  background-image: url("assets/spin-#{$name}.png"), linear-gradient(to bottom, $gradient), linear-gradient($edge, $edge);
+}
+
+// The down button reaches over the bottom of the field, so this draws its edge,
+// the gap below it and the border of the field again. The last one is on top.
+@function get_spinbutton_bottom($edge, $bg, $border) {
+  @return inset 0 -3px $edge, inset 0 -2px $bg, inset 0 -1px $border;
+}
+
+@mixin spinbutton_states($name) {
+  @include spinbutton_arrow($name, $combobox_arrow_border_color, $combobox_arrow_gradient);
+
+  &:hover { @include spinbutton_arrow($name, $combobox_arrow_hover_border_color, $combobox_arrow_hover_gradient); }
+
+  &:active { background-image: url("assets/spin-#{$name}.png"), linear-gradient(to top, $combobox_arrow_gradient), linear-gradient($combobox_arrow_hover_border_color, $combobox_arrow_hover_border_color); }
+
+  &:disabled { @include spinbutton_arrow("#{$name}-insensitive", $button_disabled_border_color, ($button_disabled_bg_color, $button_disabled_bg_color)); }
+}
+
 @mixin spinbutton() {
   spinbutton {
-    &.horizontal {
-      border: 1px solid $fg_color;
-      
-      &:backdrop { border-color: $unfocused_fg_color; }
-      
-      entry {
-        border: none;
-        padding: 7px 15px;
-      }
-      
-      button {
-        border-width: 0;
-        border-radius: 0;
-        border-left-width: 1px;
-        
-        &:focus { box-shadow: none; }
-      }
+    button {
+      // The width comes from the hidden icon: with min-width, GTK complains about the negative margin
+      min-width: 0;
+      min-height: 0;
+      padding: 0 1px;
+      border: none;
+      border-radius: 0;
+      outline-style: none;
+      // Hides the + and - icons, the arrows replace them
+      -gtk-icon-transform: scale(0);
+      background-repeat: no-repeat;
+
+      &, &:hover, &:focus, &:active, &:disabled { box-shadow: none; background-color: transparent; }
+
+      &.up { @include spinbutton_states(up); }
+      &.down { @include spinbutton_states(down); }
     }
 
-    &.vertical {
-      button {
-        &.up {
-          border-bottom-left-radius: 0;
-          border-bottom-right-radius: 0;
-          border-bottom-width: 0;
-        }
+    &.horizontal {
+      border: 1px solid $entry_fg_color;
+      background-color: $base_color;
 
-        &.down {
-          border-top-width: 0;
-          border-top-left-radius: 0;
-          border-top-right-radius: 0;
-        }
+      &:disabled {
+        border-color: $button_disabled_border_color;
+        background-color: $entry_disabled_bg_color;
       }
+
+      entry {
+        border: none;
+        padding: 4px 8px;
+      }
+
+      // GTK puts the buttons side by side. The negative margin moves one above the other.
+      // The hidden icons are too tall for the field, so the buttons reach over its border.
+      button.up {
+        margin: -1px 1px 13px -19px;
+        background-size: 7px 6px, 16px 11px, 18px 13px;
+        background-position: 6px 5px, 1px 3px, 0 2px;
+      }
+
+      button.down {
+        margin: 13px 1px -1px 1px;
+        background-size: 7px 11px, 16px 14px, 18px 15px;
+        background-position: 6px 100%, 1px 100%, 0 100%;
+
+        &, &:focus { box-shadow: get_spinbutton_bottom($combobox_arrow_border_color, $base_color, $entry_fg_color); }
+        &:hover, &:active { box-shadow: get_spinbutton_bottom($combobox_arrow_hover_border_color, $base_color, $entry_fg_color); }
+        &:disabled { box-shadow: get_spinbutton_bottom($button_disabled_border_color, $base_color, $entry_fg_color); }
+      }
+
+      &:disabled button.down:disabled { box-shadow: get_spinbutton_bottom($button_disabled_border_color, $entry_disabled_bg_color, $button_disabled_border_color); }
+    }
+
+    &.vertical button {
+      min-height: 18px;
+      border: 1px solid $entry_fg_color;
+
+      &.up { border-bottom-width: 0; background-position: center; }
+      &.down { border-top-width: 0; background-position: 50% 100%; }
+      &:disabled { border-color: $button_disabled_border_color; }
     }
   }
 }

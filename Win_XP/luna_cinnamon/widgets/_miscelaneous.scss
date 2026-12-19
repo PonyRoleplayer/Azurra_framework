@@ -118,6 +118,13 @@
     width: 18em;
   }
   
+  // "Press ESC to close", or the error when the command does not exist
+  .run-dialog-description {
+    color: $dialog_fg;
+
+    &.error { font-weight: bold; color: $dialog_fg; }
+  }
+
   .run-dialog-completion-box {
     padding-left: 15px;
     font-size: 10px;

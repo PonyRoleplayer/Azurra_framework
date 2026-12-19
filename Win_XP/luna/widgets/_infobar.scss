@@ -1,0 +1,38 @@
+// Message bars, like the root warning in Nemo.
+// The colours come from the $info, $warning, $question and $error variables
+// in the _colors.scss of each theme.
+
+@mixin message_bar($bg, $fg) {
+  border: 1px solid gtkshade($bg, 0.8);
+  color: $fg;
+  background-color: $bg;
+  background-image: none;
+
+  *:link { color: $fg; }
+
+  // Normal buttons, so the text is readable over any colour. Some programs use
+  // flat buttons here, that's why it has to be stronger than button.flat:hover
+  button:not(.close) { @include normal_buttons($bg_color, $fg_color, $borders); }
+
+  button.close {
+    &, &:hover, &:focus, &:active, &:disabled {
+      border-color: transparent;
+      color: $fg;
+      background-color: transparent;
+      background-image: none;
+      box-shadow: none;
+    }
+
+    &:hover { background-color: gtkalpha($fg, 0.2); }
+    &:active { background-color: gtkalpha($fg, 0.35); }
+  }
+}
+
+@mixin infobar() {
+  infobar { border: none; }
+
+  .info { @include message_bar($info_bg_color, $info_fg_color); }
+  .warning { @include message_bar($warning_bg_color, $warning_fg_color); }
+  .question { @include message_bar($question_bg_color, $question_fg_color); }
+  .error { @include message_bar($error_bg_color, $error_fg_color); }
+}

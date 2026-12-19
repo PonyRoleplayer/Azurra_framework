@@ -1,0 +1,245 @@
+// Start menu for Cinnamon versions that use the appmenu-* classes
+// (seen in 6.8). Older versions use the menu-* classes in _menu.scss.
+//
+// The user name sits on the header of assets/menu-border.png; the system
+// buttons and the search box sit on its footer. The heights below must match
+// the visible header and footer, or the desktop shows through the gap.
+$appmenu_header_height: 62px;
+$appmenu_footer_height: 37px;
+// Colors are set in the _colors.scss of each theme.
+
+@mixin appmenu() {
+  .appmenu-background {
+    margin: 0px;
+
+    .popup-menu-content {
+      margin: 0px;
+      padding: 0px;
+      border-style: solid;
+      border-color: transparent;
+      border-width: 1px 2px;
+      border-radius: 0px;
+      background-color: transparent;
+      border-image: url("assets/menu-border.png") 67 12 42 12;
+      box-shadow: 3px 3px 4px $appmenu_shadow;
+    }
+  }
+
+  .appmenu-main-box { spacing: 0px; }
+
+  /* Left column */
+  .appmenu-sidebar {
+    padding: 0px;
+    border: 0px solid transparent;
+    border-radius: 0px;
+    background-color: transparent;
+
+    // separator rows would leave gaps in the frame
+    > .popup-menu-item {
+      height: 0px;
+      margin: 0px;
+      padding: 0px;
+
+      .popup-separator-menu-item {
+        height: 0px;
+        background-color: transparent;
+      }
+    }
+  }
+
+  .appmenu-sidebar-user-box {
+    height: $appmenu_header_height;
+    padding: 0px 10px;
+
+    .user-widget.vertical {
+      spacing: 0px;
+      padding-top: 6px;
+    }
+
+    // keeps the picture and the name inside the header
+    .user-icon {
+      width: 28px;
+      height: 28px;
+      icon-size: 28px;
+      color: $appmenu_header_fg;
+
+      StIcon { padding: 0px; }
+    }
+
+    .user-widget-label, .user-widget.vertical .user-widget-label {
+      color: $appmenu_header_fg;
+      font-size: 13pt;
+      font-weight: bold;
+      text-shadow: 1px 1px 1px $appmenu_header_shadow;
+    }
+  }
+
+  .appmenu-sidebar-scrollview {
+    background-color: $menu_favourites_box_bg;
+    border-right: 1px solid $menu_categories_box_border;
+  }
+
+  .appmenu-sidebar-scrollbox { padding: 6px 0px; }
+
+  .appmenu-sidebar-button {
+    padding: 5px 8px;
+    margin: 0px 4px;
+    spacing: 6px;
+    border-radius: 0px;
+    color: $appmenu_sidebar_fg;
+
+    &:hover {
+      color: $appmenu_sidebar_hover_fg;
+      background-color: $menu_favorites_button_hover_bg;
+    }
+  }
+
+  /* Right column */
+  .appmenu-right-box {
+    padding: $appmenu_header_height 0px 0px 0px;
+    spacing: 0px;
+
+    // separator rows would leave gaps in the frame
+    > .popup-menu-item {
+      height: 0px;
+      margin: 0px;
+      padding: 0px;
+
+      .popup-separator-menu-item {
+        height: 0px;
+        background-color: transparent;
+      }
+    }
+  }
+
+  // :top is set by Cinnamon while the search box is below the applications
+  .appmenu-categories-applications-box {
+    spacing: 0px;
+    padding: 0px;
+    margin-bottom: $appmenu_footer_height;
+    background-color: $menu_applications_box_bg;
+
+    &:top {
+      padding: 0px;
+      margin-bottom: 0px;
+    }
+  }
+
+  .appmenu-categories-scrollview { border-right: 1px solid $menu_categories_box_border; }
+
+  .appmenu-categories-box { padding: 6px 0px; }
+
+  .appmenu-applications-box { padding: 6px 0px; }
+
+  .appmenu-category-button,
+  .appmenu-category-button-selected,
+  .appmenu-category-button-greyed {
+    padding: 6px 10px 6px 8px;
+    margin: 0px 4px;
+    spacing: 6px;
+    border-radius: 0px;
+    color: $menu_category_button_fg;
+  }
+
+  .appmenu-category-button:hover,
+  .appmenu-category-button-selected,
+  .appmenu-category-button-selected:hover {
+    color: $menu_category_button_selected_fg;
+    background-color: $menu_category_button_selected_bg;
+  }
+
+  .appmenu-category-button-greyed { color: $appmenu_description_fg; }
+
+  .appmenu-application-button,
+  .appmenu-application-button-selected {
+    padding: 4px 8px;
+    margin: 0px 4px;
+    spacing: 6px;
+    border-radius: 0px;
+    color: $menu_application_button_fg;
+  }
+
+  .appmenu-application-button-selected {
+    color: $menu_application_button_selected_fg;
+    background-color: $menu_application_button_selected_bg;
+  }
+
+  .appmenu-application-button-description { color: $appmenu_description_fg; }
+
+  .appmenu-application-button-selected .appmenu-application-button-description {
+    color: $menu_application_button_selected_fg;
+  }
+
+  .appmenu-applications-scrollview {
+    StScrollBar { padding: 0px; }
+
+    StBin#trough {
+      background-color: transparent;
+      border-radius: 0px;
+      border-image: url('assets/trough-scrollbar-vert.png') 1;
+    }
+
+    StButton#vhandle {
+      border-radius: 0px;
+      border-image: url('assets/slider-vert.png') 3;
+      background: url('assets/handle-vert.png') no-repeat center center;
+
+      &:hover {
+        border-image: url('assets/slider-vert-hover.png') 3;
+        background: url('assets/handle-vert.png') no-repeat center center;
+      }
+    }
+  }
+
+  /* Footer */
+  .appmenu-search-box {
+    height: $appmenu_footer_height - 10px;
+    padding: 5px 10px;
+    spacing: 8px;
+
+    // search box above the applications, away from the footer
+    &:first-child { background-color: $menu_favourites_box_bg; }
+  }
+
+  #appmenu-search-entry,
+  #appmenu-search-entry:hover,
+  #appmenu-search-entry:focus {
+    min-height: 0px;
+    padding: 4px 6px;
+    color: $appmenu_search_fg;
+    caret-color: $appmenu_search_fg;
+    background-color: $appmenu_search_bg;
+    selected-color: $appmenu_search_selected_fg;
+    selection-background-color: $appmenu_search_selected_bg;
+    border: 1px solid $appmenu_search_border;
+    border-radius: 0px;
+
+    StLabel.hint-text { color: $appmenu_search_hint_fg; }
+  }
+
+  .appmenu-search-entry-icon { icon-size: 1em; }
+
+  .appmenu-system-box {
+    height: $appmenu_footer_height;
+    spacing: 8px;
+  }
+
+  .appmenu-system-button,
+  .appmenu-sidebar .appmenu-system-button {
+    padding: 5px;
+    color: $appmenu_system_button_fg;
+    border: 1px solid $appmenu_system_button_border;
+    border-radius: 3px;
+    background-color: $appmenu_system_button_bg;
+    icon-shadow: 0px 1px 1px $appmenu_shadow;
+
+    &:hover { background-color: $appmenu_system_button_hover_bg; }
+  }
+
+  .appmenu-system-button-shutdown,
+  .appmenu-sidebar .appmenu-system-button-shutdown {
+    background-color: $appmenu_shutdown_button_bg;
+
+    &:hover { background-color: $appmenu_shutdown_button_hover_bg; }
+  }
+}

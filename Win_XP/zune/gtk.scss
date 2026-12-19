@@ -6,4 +6,7 @@ $variant : 'light';
 @import 'custom_functions';
 @import 'imports';
 @import 'common';
+@import '../luna/widgets/combobox';
+@import '../luna/widgets/disks';
+@import '../luna/widgets/link_button';
 @import 'colors_public';

@@ -1,11 +1,14 @@
 @mixin suggested_button() {
   button.suggested-action {
-    box-shadow: inset 0 0 2px 1px #95b4e8;
+    // Looks like the default button of the dialogs
+    border-color: $button_focus_border_color;
+    box-shadow: get_button_ring($button_focus_ring), get_button_edge();
 
-    &:hover {
-    }
+    &:hover { box-shadow: get_button_ring($button_hover_ring), get_button_edge(); }
 
     &:active, &:checked {
+      box-shadow: get_button_pressed_ring(), get_button_edge();
+
       &:backdrop {
       }
     }

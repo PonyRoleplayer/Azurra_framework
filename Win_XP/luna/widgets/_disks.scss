@@ -1,0 +1,3 @@
+// Map of the partitions in GNOME Disks. The program paints the selected one with
+// the selection colour, but it takes the colour of the text from the plain widget.
+widget:selected { color: $selected_fg_color; }

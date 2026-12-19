@@ -1,3 +1,6 @@
+// Month bar, names of the days and selected day of the calendar
+$calendar_accent: #78738d;
+$calendar_header_fg: white;
 $calendar_applet_color: black;
 $grouped_window_list_fg: black;
 $grouped_window_list_focus_fg: white;
@@ -67,16 +70,46 @@ $calendar_day_base_hover_fg: black;
 $calendar_day_base_hover_bg: #bbb7c7;
 $calendar_today_outline: red;
 $calendar_not_today_selected_outline: grey;
-$calendar_not_today_selected_fg: black;
-$calendar_not_today_selected_bg: #bbb7c7;
-$calendar_today_selected_fg: black;
-$calendar_today_selected_bg: #bbb7c7;
-$calendar_other_month_day_border: rgba(80, 80, 80, 0.10);
+$calendar_not_today_selected_fg: white;
+$calendar_not_today_selected_bg: $calendar_accent;
+$calendar_today_selected_fg: white;
+$calendar_today_selected_bg: $calendar_accent;
+$calendar_other_month_day_border: transparent;
 $calendar_other_month_day_fg: grey;
 $calendar_today_border: red;
-$calendar_nonwork_day_bg: rgba(128, 128, 128, 0.2);
-$calendar_day_border: rgba(90, 90, 90, 0.30);
+$calendar_nonwork_day_bg: transparent;
+$calendar_day_border: transparent;
 $calendar_today_home_button_fg: black;
 $dialog_background_gradient_start: #e2e7eb;
 $dialog_background_gradient_end: white;
 $dialog_fg: black;
+
+// Start menu header: dark text, because the header image is light
+$appmenu_header_fg: #0a246a;
+$appmenu_header_shadow: rgba(255, 255, 255, 0.8);
+
+// Start menu (appmenu)
+$appmenu_description_fg: mix($menu_application_button_fg, $menu_applications_box_bg, 75%);
+$appmenu_search_bg: white;
+$appmenu_search_border: $menu_favourites_box_border;
+$appmenu_search_fg: black;
+$appmenu_search_hint_fg: #707070;
+$appmenu_search_selected_bg: $menu_application_button_selected_bg;
+$appmenu_search_selected_fg: $menu_application_button_selected_fg;
+$appmenu_shadow: rgba(0, 0, 0, 0.5);
+$appmenu_shutdown_button_bg: #d2401f;
+$appmenu_shutdown_button_hover_bg: #ec6443;
+$appmenu_sidebar_fg: $menu_selected_app_box_fg;
+$appmenu_sidebar_hover_fg: $menu_application_button_selected_fg;
+$appmenu_system_button_bg: #e68b2c;
+$appmenu_system_button_border: rgba(255, 255, 255, 0.75);
+$appmenu_system_button_fg: white;
+$appmenu_system_button_hover_bg: #ff9933;
+
+// Volume and workspace popups, window previews
+$osd_level_amplify_bg: #e59700;
+$osd_level_bg: rgba(0, 0, 0, 0.25);
+$osd_workspace_indicator_bg: rgba(0, 0, 0, 0.3);
+$popup_shadow: rgba(0, 0, 0, 0.45);
+$window_preview_alert_bg: rgba(230, 139, 44, 0.3);
+$window_preview_alert_border: #e68b2c;

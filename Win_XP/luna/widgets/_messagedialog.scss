@@ -1,0 +1,29 @@
+@mixin messagedialog() {
+  messagedialog {
+    .background.csd {
+	    border-radius: $csd_radius $csd_radius 0 0;
+	    color: $fg_color;
+      background-color: $bg_color;
+    }
+
+    decoration {
+      border-radius: $csd_radius $csd_radius 0 0;
+      box-shadow: 0 1px 2px gtkalpha($wm_shadow, 0.2);
+    }
+
+    // Linux Mint's GTK gives the title bar of the messages the colour of the window,
+    // and themes can't change it. So the title needs the colour of normal text.
+    // See mint-gtk-issue/README.md
+    headerbar.titlebar .title {
+      &, &:backdrop {
+        color: $fg_color;
+        text-shadow: none;
+      }
+    }
+
+    &.csd .dialog-action-area button {
+      margin: 4px;
+      padding: 4px 12px;
+    }
+  }
+}

@@ -37,10 +37,13 @@ stage {
   }
   
   StScrollBar StButton#hhandle,
-  StScrollBar StButton#vhandle,
+  StScrollBar StButton#vhandle {
+    border-image: url('assets/slider-vert.png') 4;
+  }
+  
   StScrollBar StButton#hhandle:hover,
   StScrollBar StButton#vhandle:hover {
-    border-image: url('assets/outset-shadow.png') 3;
+    border-image: url('assets/slider-vert-hover.png') 4;
   }
   
   .menu-applications-box StButton#vhandle {
@@ -94,7 +97,7 @@ stage {
   .notification-button:active, .notification-icon-button:active,
   .hotplug-notification-item:active, .hotplug-resident-eject-button:active,
   .modal-dialog-button:active, .modal-dialog-button:pressed {
-    border-image: url('assets/buttons/button-pressed.png') 5;
+    border-image: url('assets/buttons/button-focused-pressed.png') 5;
   }
   
   @include user();
@@ -147,6 +150,7 @@ stage {
   * ###################################################################*/
   
 @include menu();
+@include appmenu();
   
 @include window_list();
 

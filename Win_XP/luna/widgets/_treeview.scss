@@ -1,13 +1,25 @@
+// List header colors. Derived from each theme's background;
+// a theme can set its own values in _colors.scss (see luna and olive).
+// $header_hover_accent_color is always set there.
+$header_bg_color : $bg_color !default;
+$header_column_bg_color : $header_bg_color !default;
+$header_separator_color : gtkshade($header_bg_color, 0.75) !default;
+$header_shadow_color : gtkshade($header_bg_color, 0.86) !default;
+$header_hover_bg_color : gtkmix(#FFFFFF, $header_bg_color, 0.3) !default;
+$header_active_bg_color : gtkshade($header_bg_color, 0.94) !default;
+$header_active_shadow_color : gtkshade($header_bg_color, 0.82) !default;
+
 @mixin treeview() {
   treeview {
     -treeview-vertical-separator: 0;
     
     &.view {
-      &:selected, &:selected:focus {
+      &:selected,
+      &:selected:focus {
         border-radius: 0;
         color: $selected_fg_color;
         background-color: $selected_bg_color;
-        
+
         &:backdrop {
           color: $unfocused_selected_fg_color;
           background-color: $unfocused_selected_bg_color;
@@ -19,39 +31,52 @@
         border-width: 1px;
         border-color: $selected_bg_color;
         
-        &.after { border-top-style: none; }
-        &.before { border-bottom-style: none; }
+        &.after { 
+          border-top-style: none; 
+        }
+        &.before { 
+          border-bottom-style: none; 
+        }
       }
     }
 
     header {
-      button {
+      button,
+      button:focus {
+        padding: 3px;
+        border: none;
         border-radius: 0;
-        border-style: solid;
-        border-width: 0 1px 1px 0;
+        background-color: $header_bg_color;
+        box-shadow: inset 0px -5px 2px -3px $header_shadow_color;
         background-image: none;
-        background-color: $bg_color;
         
-        &:last-child {
-          border-width: 0 0 1px 0;
+        &:not(:last-child) {
+          background-color: $header_column_bg_color;
+          border-right: groove 2px $header_separator_color;
         }
 
-        &, &:focus {
-          &:hover {
-            background-image: none;
-            background-color: $bg_color;
-          }
-        
-          &:active {
-            color: $fg_color;
-            background-image: none;
-            background-color: gtkshade($bg_color, 0.9);
-          }
+        &:hover {
+          background-color: $header_hover_bg_color;
+          box-shadow: inset 0px -5px 2px -3px $header_hover_accent_color;
+          border-bottom-left-radius: 2px;
+          border-bottom-right-radius: 2px;
+        }
+
+        &:active {
+          background-color: $header_active_bg_color;
+          box-shadow: inset 2px 2px 3px 0px $header_active_shadow_color;
+          border-bottom-left-radius: 2px;
+          border-bottom-right-radius: 2px;
+        }
+
+        & image {
+          color: $header_separator_color;
         }
       }
     }
 
     entry, entry.flat {
+      min-height: 0;
       border-radius: 0;
       background-image: none;
       background-color: $base_color;

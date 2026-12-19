@@ -1,0 +1,94 @@
+// Windows XP combobox: a text field with a small arrow button inside.
+// It's imported after everything else because it replaces the normal button look.
+// The colours come from the "Comboboxes" section in the _colors.scss of each theme.
+
+@mixin combobox_arrow($border, $gradient, $sides) {
+  border-color: $border;
+  background-image: linear-gradient(to bottom, $gradient);
+
+  // The last shadow keeps the gap around the arrow white when the text is selected
+  @if $combobox_arrow_margin == 1px { box-shadow: inset 1px 0 $sides, inset -1px 0 $sides, 0 0 0 1px $base_color; }
+  @else { box-shadow: inset 1px 0 $sides, inset -1px 0 $sides; }
+}
+
+// GTK puts the text and the arrow of the comboboxes inside of a button
+combobox > box.linked > button.combo:nth-child(n) {
+  min-height: 26px;
+  padding: 1px;
+  border: 1px solid $combobox_border_color;
+  border-radius: 0;
+  color: $text_color;
+  background-color: $base_color;
+  outline-style: none;
+
+  &, &:hover, &:focus, &:active, &:checked, &:disabled, &:checked:hover:not(:active):not(.flat) {
+    background-image: none;
+    box-shadow: none;
+  }
+
+  > box { padding-left: 4px; }
+
+  arrow {
+    margin: $combobox_arrow_margin;
+    min-width: 15px;
+    border: 1px solid;
+    border-radius: 2px;
+    color: $combobox_arrow_color;
+    @include combobox_arrow($combobox_arrow_border_color, $combobox_arrow_gradient, $combobox_arrow_sides);
+  }
+
+  &:hover {
+    border-color: $combobox_hover_border_color;
+
+    arrow {
+      color: $combobox_arrow_hover_color;
+      @include combobox_arrow($combobox_arrow_hover_border_color, $combobox_arrow_hover_gradient, $combobox_arrow_hover_sides);
+      @if $combobox_arrow_hover_ring { box-shadow: get_button_ring($button_hover_ring); }
+    }
+  }
+
+  // The list is open: the same colours upside down
+  &:active, &:checked {
+    border-color: $combobox_hover_border_color;
+
+    arrow {
+      @include combobox_arrow($combobox_arrow_hover_border_color, $combobox_arrow_gradient, transparent);
+      background-image: linear-gradient(to top, $combobox_arrow_gradient);
+    }
+  }
+
+  // The chosen text gets selected, like in Windows
+  &:focus:not(:checked) > box {
+    color: $selected_fg_color;
+    background-color: $selected_bg_color;
+  }
+
+  &:disabled {
+    color: $disabled_text_color;
+    border-color: $button_disabled_border_color;
+    background-color: $entry_disabled_bg_color;
+
+    arrow {
+      color: $disabled_text_color;
+      border-color: $button_disabled_border_color;
+      background-color: $button_disabled_bg_color;
+      background-image: none;
+      box-shadow: none;
+    }
+  }
+}
+
+// Comboboxes where you can type: the field and the arrow look like a single one
+combobox > box.linked > entry.combo:nth-child(n) {
+  border-color: $combobox_border_color;
+  border-radius: 0;
+  border-right-width: 0;
+
+  &:disabled { border-color: $button_disabled_border_color; }
+
+  + button.combo:nth-child(n) {
+    border-left-width: 0;
+
+    > box { padding-left: 0; }
+  }
+}

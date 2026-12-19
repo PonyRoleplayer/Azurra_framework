@@ -72,17 +72,19 @@
   
   .popup-menu-item {
     padding: .4em 1.75em;
+    spacing: 6px;
     margin: 0px 6px 0px 6px;
     color: $popup_menu_item_fg;
     &:active {
-      background-color: #1466c9;
+      background-color: $popup_menu_item_hover_bg;
+      color: $popup_menu_item_hover_fg;
     }
     &:hover {
       background-color: $popup_menu_item_hover_bg;
       color: $popup_menu_item_hover_fg;
     }
     &:insensitive {
-      color: #9f9f9f;
+      color: mix($popup_menu_item_fg, $popup_menu_content_bg, 70%);
     }
   }
   .popup-image-menu-item {

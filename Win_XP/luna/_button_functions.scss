@@ -1,0 +1,52 @@
+// Button functions shared by all the Windows XP themes.
+// The colours come from the "Buttons" section in the _colors.scss of each theme.
+
+@function get_button_bg_image($dark_shadow, $light_shadow) {
+    @return linear-gradient(to bottom, $button_gradient);
+}
+
+@function get_button_active_bg_image($dark_shadow) {
+    @return linear-gradient(to bottom, $button_pressed_gradient);
+}
+
+@function get_button_border($br, $selected_bg_color) {
+    @return 1px solid $button_border_color;
+}
+
+// Shading inside the border. Themes with $button_shade (Luna and Homestead) have it
+// on the right side and the bottom, the other ones on both sides.
+@function get_button_shading() {
+    @if global-variable-exists(button_shade) {
+        @return inset -2px 0 nth($button_sides, 2), inset -1px 0 nth($button_sides, 1), inset 0 -3px nth($button_shade, 1), inset 0 -2px nth($button_shade, 2), inset 0 -1px nth($button_shade, 3);
+    }
+
+    @return inset 2px 0 nth($button_sides, 2), inset -2px 0 nth($button_sides, 2), inset 1px 0 nth($button_sides, 1), inset -1px 0 nth($button_sides, 1);
+}
+
+@function get_button_box_shadow($dark_shadow) {
+    @return get_button_shading(), get_button_edge();
+}
+
+// Faint outer edge: dark on the top and left, light on the bottom and right
+@function get_button_edge() {
+    @return 0 1px $button_edge_light, 1px 0 $button_edge_right, 0 -1px $button_edge_dark, -1px 0 $button_edge_dark;
+}
+
+// Two pixel ring inside the border of the buttons. GTK draws the last shadow on top.
+@function get_button_ring($ring) {
+    @return inset 2px 0 nth($ring, 4), inset -2px 0 nth($ring, 4), inset 0 2px nth($ring, 2), inset 0 -2px nth($ring, 5), inset 1px 0 nth($ring, 3), inset -1px 0 nth($ring, 3), inset 0 1px nth($ring, 1), inset 0 -1px nth($ring, 6);
+}
+
+// First pixels inside the border of a pressed button
+@function get_button_pressed_ring() {
+    @return inset 1px 0 nth($button_pressed_sides, 1), inset -1px 0 nth($button_pressed_sides, 2), inset 0 2px nth($button_pressed_top, 2), inset 0 1px nth($button_pressed_top, 1);
+}
+
+// Shading of the toolbar buttons
+@function get_toolbar_button_shadow() {
+    @return inset 0 -3px nth($toolbar_button_shade, 1), inset 0 -2px nth($toolbar_button_shade, 2), inset 0 -1px nth($toolbar_button_shade, 3);
+}
+
+@function get_toolbar_button_pressed_shadow() {
+    @return inset 0 1px nth($toolbar_button_pressed_edges, 1), inset 0 -1px nth($toolbar_button_pressed_edges, 2);
+}
